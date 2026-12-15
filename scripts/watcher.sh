@@ -3,11 +3,11 @@
 # create a new generated sheet when new raw input is detected
 
 get_most_recent_export() {
-	ls -t raw_transactions | head -1
+	ls -t input/raw_transactions | head -1
 }
 
 get_most_recent_backup() {
-	ls -t backup_db_files/??-???-????* auto_backup_db_files/* | head -1
+	ls -t input/backup_db_files/??-???-????* input/auto_backup_db_files/* | head -1
 }
 
 RUN='./scripts/run.sh'
