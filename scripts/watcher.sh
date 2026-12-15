@@ -10,6 +10,8 @@ get_most_recent_backup() {
 	ls -t backup_db_files/??-???-????* auto_backup_db_files/* | head -1
 }
 
+RUN='./scripts/run.sh'
+
 trap "echo 'Exiting Watcher'; exit;" SIGINT SIGTERM
 last_export="$(get_most_recent_export)"
 last_backup="$(get_most_recent_backup)"
@@ -28,19 +30,19 @@ while true; do
 		fi
 		echo "using load method: $load_method"
 		date
-		echo "Running run.sh script"
-		./run.sh "$load_method" >output.txt 2>&1
+		echo "Running '$RUN' script"
+		"$RUN" "$load_method" >output.txt 2>&1
 		error_code="$?"
 		if [ "$error_code" -eq 2 ]; then # if auth token is expired
 			echo "Removing authorized user file"
-			./rm_auth_user.sh # remove authorized user file
-			echo "Re-Running run.sh script"
-			./run.sh >output.txt 2>&1
+			./scripts/rm_auth_user.sh # remove authorized user file
+			echo "Re-Running '$RUN' script"
+			"$RUN" "$load_method" >output.txt 2>&1
 			error_code="$?"
 		fi
 		echo "Done"
 		if [ "$error_code" -ne 0 ]; then
-			echo "run.sh script failed"
+			echo "'$RUN' script failed"
 			echo "Printing output log"
 			cat output.txt
 			exit 1
