@@ -1,6 +1,6 @@
 #!/bin/sh
 
-DUMP='src/transaction_tracker/dumpLoad.py'
+DUMP='src/dumpLoad.py'
 
 "$DUMP" SQLite | sort > sqlite.txt && \
 	"$DUMP" CSV | sort > csv.txt && \

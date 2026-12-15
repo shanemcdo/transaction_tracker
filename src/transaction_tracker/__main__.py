@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 
-from utils import *
-from loaders import SQLiteLoader, CSVLoader, Loader
-from writers import ExcelWriter, SheetsWriter
+from .utils import *
+from .loaders import SQLiteLoader, CSVLoader, Loader
+from .writers import ExcelWriter, SheetsWriter
 from sys import argv
 import calendar
 

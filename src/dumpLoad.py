@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from loaders import SQLiteLoader, CSVLoader
+from transaction_tracker.loaders import SQLiteLoader, CSVLoader
 from sys import argv
 
 
