@@ -1,6 +1,6 @@
 #!/bin/sh
 
-dir=./budgets/
+dir=./input/budgets/
 # +/- the number of months to shift from current
 delta_months="$1"
 

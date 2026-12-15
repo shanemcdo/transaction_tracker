@@ -1,6 +1,6 @@
 #!/bin/bash
 
-dir=./budgets/
+dir=./input/budgets/
 now=`date +%Y%m`
 next=`date -v+1m +%Y%m`
 
