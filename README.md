@@ -110,7 +110,7 @@ The configuration and auth files are stored in `~/.config/gspread/` as `authoriz
 
 ### Token expired Error
 
-![error screenshot "google.auth.exceptions.RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"](./error.png)
+![error screenshot "google.auth.exceptions.RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"](./assets/error.png)
 `google.auth.exceptions.RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})`
 
 run `rm ~/.config/gspread/authorized_user.json` and then re authenticate with google account which will recreate the deleted file.
