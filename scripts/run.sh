@@ -22,7 +22,7 @@ if [ -z "$DISPLAY_METHOD" ]; then
 fi
 
 . venv/bin/activate && \
-	./main.py "$@" 2>&1
+	src/transaction_tracker/main.py "$@" 2>&1
 error_code="$?"
 if [ "$error_code" -ne 0 ]; then
 	exit "$error_code"

@@ -1,7 +1,9 @@
 #!/bin/sh
 
-./dumpLoad.py SQLite | sort > sqlite.txt && \
-	./dumpLoad.py CSV | sort > csv.txt && \
+DUMP='src/transaction_tracker/dumpLoad.py'
+
+"$DUMP" SQLite | sort > sqlite.txt && \
+	"$DUMP" CSV | sort > csv.txt && \
 	"$EDITOR" -d csv.txt sqlite.txt
 
 [ "$1" != "-k" ] && \
