@@ -98,7 +98,7 @@ writes to a google sheet at the `$SHEET_URL` URL.
 - then use `pip3 install -r requirements.txt` to install the requirements.
 - This is only required once.
 - Modify the .env to customize paths and names.
-- use `./main.py` or `./run` in order to run the program.
+- use `src/transaction_tracker/main.py` or `scripts/run.sh` in order to run the program.
 
 ## Troubleshooting google sheests
 
@@ -113,4 +113,5 @@ The configuration and auth files are stored in `~/.config/gspread/` as `authoriz
 ![error screenshot "google.auth.exceptions.RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})"](./assets/error.png)
 `google.auth.exceptions.RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})`
 
-run `rm ~/.config/gspread/authorized_user.json` and then re authenticate with google account which will recreate the deleted file.
+run `rm ~/.config/gspread/authorized_user.json` (or `scripts/rm_auth_user.sh`)
+and then re authenticate with google account which will recreate the deleted file.
