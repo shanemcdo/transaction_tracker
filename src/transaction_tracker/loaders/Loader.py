@@ -1,4 +1,4 @@
-from utils import *
+from ..utils import *
 import json
 import pandas as pd
 from functools import reduce

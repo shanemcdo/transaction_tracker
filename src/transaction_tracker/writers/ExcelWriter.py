@@ -1,7 +1,7 @@
-from loaders import Loader
+from ..loaders import Loader
 from functools import reduce
 from itertools import chain
-from utils import *
+from ..utils import *
 from xlsxwriter.utility import xl_rowcol_to_cell
 import calendar
 import pandas as pd

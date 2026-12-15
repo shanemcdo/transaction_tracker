@@ -1,5 +1,5 @@
-from loaders import Loader
-from utils import *
+from ..loaders import Loader
+from ..utils import *
 import gspread
 import pandas as pd
 from google.auth.exceptions import RefreshError
