@@ -98,7 +98,7 @@ writes to a google sheet at the `$SHEET_URL` URL.
 - then use `pip3 install -r requirements.txt` to install the requirements.
 - This is only required once.
 - Modify the .env to customize paths and names.
-- use `src/transaction_tracker/main.py` or `scripts/run.sh` in order to run the program.
+- use `python3 -m src.transaction_tracker` or `scripts/run.sh` in order to run the program.
 
 ## Troubleshooting google sheests
 
