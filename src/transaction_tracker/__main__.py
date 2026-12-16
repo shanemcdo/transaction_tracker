@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 from .utils import *
-from .loaders import SQLiteLoader, CSVLoader, Loader, get_loader_from_method
+from .loaders import Loader, get_loader_from_method
 from .writers import ExcelWriter, SheetsWriter
 from sys import argv
 import calendar

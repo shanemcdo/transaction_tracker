@@ -2,13 +2,13 @@ from .CSVLoader import CSVLoader
 from .SQLiteLoader import SQLiteLoader
 from .Loader import Loader
 
-def get_loader_from_method(load_method: str) -> Loader:
+def get_loader_from_method(load_method: str, verbose: bool = True) -> Loader:
 	match load_method:
 		case 'CSV':
-			print('Loading from CSV')
+			if verbose: print('Loading from CSV')
 			return CSVLoader()
 		case 'SQLite':
-			print('Loading from SQLite database')
+			if verbose: print('Loading from SQLite database')
 			return SQLiteLoader()
 		case method:
 			raise ValueError(f'Unexpected LOAD_METHOD: "{method}"')
