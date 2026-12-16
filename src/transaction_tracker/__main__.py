@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 from .utils import *
-from .loaders import SQLiteLoader, CSVLoader, Loader
+from .loaders import SQLiteLoader, CSVLoader, Loader, get_loader_from_method
 from .writers import ExcelWriter, SheetsWriter
 from sys import argv
 import calendar
@@ -20,15 +20,7 @@ def write_google_sheets(loader: Loader):
 def main():
 	'''Driver Code'''
 	load_method = argv[1] if len(argv) > 1 and argv[1] != '' else LOAD_METHOD
-	match load_method:
-		case 'CSV':
-			print('Loading from CSV')
-			loader = CSVLoader()
-		case 'SQLite':
-			print('Loading from SQLite database')
-			loader = SQLiteLoader()
-		case method:
-			raise ValueError(f'Unexpected LOAD_METHOD: "{method}"')
+	loader = get_loader_from_method(load_method)
 	loader.load(STARTING_YEAR)
 	display_method = argv[2] if len(argv) > 2 and argv[2] != '' else DISPLAY_METHOD
 	match display_method:
