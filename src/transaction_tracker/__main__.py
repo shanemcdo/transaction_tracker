@@ -20,7 +20,7 @@ def write_google_sheets(loader: Loader):
 def main():
 	'''Driver Code'''
 	load_method = argv[1] if len(argv) > 1 and argv[1] != '' else LOAD_METHOD
-	loader = get_loader_from_method(load_method)
+	loader = get_loader_from_method(load_method, verbose = True)
 	loader.load(STARTING_YEAR)
 	display_method = argv[2] if len(argv) > 2 and argv[2] != '' else DISPLAY_METHOD
 	match display_method:

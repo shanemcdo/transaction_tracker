@@ -2,7 +2,7 @@ from .CSVLoader import CSVLoader
 from .SQLiteLoader import SQLiteLoader
 from .Loader import Loader
 
-def get_loader_from_method(load_method: str, verbose: bool = True) -> Loader:
+def get_loader_from_method(load_method: str, verbose: bool = False) -> Loader:
 	match load_method:
 		case 'CSV':
 			if verbose: print('Loading from CSV')
