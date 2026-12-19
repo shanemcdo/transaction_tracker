@@ -35,8 +35,10 @@ def main():
 		elif check > target:
 			end -= 1
 		else:
-			print(amnts[start])
-			print(amnts[end])
+			notes = data.Note.values
+			dates = data.Date.values
+			print(dates[start], notes[start], amnts[start], sep=', ')
+			print(dates[end], notes[end], amnts[end], sep=', ')
 			break
 	else:
 		print('no TwoSum matches found')
