@@ -1,7 +1,7 @@
 #!/bin/sh
 
 get_latest() {
-	ls -lt "$@" | head -1
+	ls -t "$@" | head -1
 }
 
 case "$1" in
