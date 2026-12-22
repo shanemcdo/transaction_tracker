@@ -2,32 +2,20 @@
 # The purpose of this script is to continually run.sh and to
 # create a new generated sheet when new raw input is detected
 
-get_most_recent_export() {
-	ls -t input/raw_transactions | head -1
-}
-
-get_most_recent_backup() {
-	ls -t input/backup_db_files/??-???-????* input/auto_backup_db_files/* | head -1
-}
-
 RUN='./scripts/run.sh'
 
 trap "echo 'Exiting Watcher'; exit;" SIGINT SIGTERM
-last_export="$(get_most_recent_export)"
-last_backup="$(get_most_recent_backup)"
+last_export="$(scripts/latest_export.sh)"
 while true; do
-	most_recent_export="$(get_most_recent_export)"
-	most_recent_backup="$(get_most_recent_backup)"
-	if [ "$most_recent_export" != "$last_export" -o "$most_recent_backup" != "$last_backup" ]; then
-		if [ "$most_recent_export" != "$last_export" ]; then
-			load_method='CSV'
-			last_export="$most_recent_export"
-			echo "Updating last_export: '$last_export'"
-		else
+	new_export="$(scripts/latest_export.sh)"
+	if [ "$new_export" != "$last_export" ]; then
+		if echo "$new_export" | grep 'backup_db_files' > /dev/null; then
 			load_method='SQLite'
-			last_backup="$most_recent_backup"
-			echo "Updating last_backup: '$last_backup'"
+		else
+			load_method='CSV'
 		fi
+		last_export="$new_export"
+		echo "Updating last_export: '$last_export'"
 		echo "using load method: $load_method"
 		date
 		echo "Running '$RUN' script"
